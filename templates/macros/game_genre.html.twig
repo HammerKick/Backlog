@@ -1,0 +1,11 @@
+{% macro game_genre(genre) %}
+	{% set colors = {
+        'Plateformes': 'rounded-sm text-white bg-red-500',
+        'RPG': 'rounded-sm text-white bg-purple-500',
+        'FPS': 'rounded-sm text-white bg-black',
+        'Aventure': 'rounded-sm text-white bg-green-500'
+    } %}
+	<div class="{{ colors[genre] ?? 'bg-gray-400' }} px-2 py-1 text-xs font-bold w-fit">
+		{{ genre }}
+	</div>
+{% endmacro %}

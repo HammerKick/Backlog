@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>
+			{% block title %}Welcome!
+			{% endblock %}
+		</title>
+		<link rel="icon" href="..."> {% block stylesheets %}{% endblock %}
+		</head>
+		<body>
+			{% block menu %}
+				{{ include('navbar/navbar.html.twig') }}
+			{% endblock menu %}
+			{% block body %}{% endblock body %}
+			{% block scripts %}
+				<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+			{% endblock %}
+		</body>
+	</html>
