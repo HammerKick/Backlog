@@ -6,13 +6,13 @@
 {% endblock %}
 
 {% block body %}
-	<ul class="grid grid-cols-6 p-4 gap-2 w-full">
+	<ul class="grid grid-cols-12 p-4 gap-2 w-full">
 		{{gamesList == null ? "Aucun jeu enregistré"}}
 		{% for game in gamesList %}
-			<a class="flex flex-col rounded-xl bg-gray-100 hover:bg-gray-300 hover:cursor-pointer mb-4 p-4 shadow-lg gap-2" href={{ path("existing_game_page", {"id": game.id} ) }}>
+			<a class="flex flex-col col-span-3 border border-black rounded-xl bg-gray-100 hover:bg-gray-300 hover:cursor-pointer mb-4 p-4 shadow-lg gap-2" href={{ path("existing_game_page", {"id": game.id} ) }}>
 				<div class="flex flex-col">
 					<div class="text-2xl font-semibold">{{game.name|upper}}</div>
-					<div class="mt-1">
+					<div class="flex flex-row gap-1 mt-1">
 						{% for genre in game.genres %}
 							{{utils.game_genre(genre)}}
 						{% endfor %}

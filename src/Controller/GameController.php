@@ -53,7 +53,7 @@ final class GameController extends AbstractController
             $entityManager->flush();
 
             $session->set("game", $newGame);
-            return $this->redirectToRoute('app_game_page', ["game" => $newGame]);
+            return $this->redirectToRoute('app_game_page', ["game" => $newGame, "reviews" => $newGame->getReviews()]);
         }
 
         return $this->render('add_game/add_game.html.twig', [
@@ -77,7 +77,7 @@ final class GameController extends AbstractController
             $entityManager->flush();
 
             $session->set("game", $game);
-            return $this->redirectToRoute('app_game_page', ["game" => $game]);
+            return $this->redirectToRoute('app_game_page', ["game" => $game, "reviews" => $game->getReviews()]);
         }
 
         return $this->render('add_game/add_game.html.twig', [

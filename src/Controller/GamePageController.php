@@ -19,13 +19,16 @@ final class GamePageController extends AbstractController
         $session = $request->getSession();
         $game = $session->get("game");
 
-        return $this->render('game_page/game_page.html.twig', ["game" => $game]);
+        return $this->render('game_page/game_page.html.twig', ["game" => $game, "reviews" => $game->getReviews()]);
     }
 
     #[Route('/game/page/{id}', name: 'existing_game_page')]
     public function showGame(Game $game): Response
     {
-        return $this->render('game_page/game_page.html.twig', ["game" => $game]);
+        return $this->render('game_page/game_page.html.twig', [
+            "game" => $game,
+            "reviews" => $game->getReviews()
+        ]);
     }
 
     #[Route('/game/page/delete/{id}', name: 'delete_game')]

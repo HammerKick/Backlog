@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{game.name}}
+	- Avis de Antoine
+{% endblock %}
+
+{% block body %}
+	<div class="flex flex-col p-4">
+		<div class="text-2xl font-bold">Review de
+			{{game.name}}
+			par Antoine</div>
+
+		<div></div>
+	</div>
+{% endblock %}

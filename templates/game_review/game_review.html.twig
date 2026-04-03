@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Création d'une review pour
+	{{game.name}}
+{% endblock %}
+
+{% block body %}
+
+	<div class="flex flex-col p-4 items-center">
+		<h1 class="text-4xl font-bold">Que pensez-vous de
+			{{game.name}}
+			?</h1>
+		<div class="flex flex-col mt-4 border rounded-lg shadow-lg bg-gray-50 p-4 w-1/2 gap-2 mt-4">
+			{{ form_start(form, {"attr": {"novalidate": "novalidate", "enctype": "multipart/form-data"}}) }}
+			{{ form_row(form.title) }}
+			{{ form_row(form.rating) }}
+			{{ form_row(form.platform) }}
+			{{ form_row(form.review) }}
+			<div class="flex justify-between">
+				<a class="bg-gray-500 hover:bg-gray-300 hover:cursor-pointer text-white p-2 rounded-md" href={{path("existing_game_page", {"id": game.id} )}}>Retour sur la page du jeu</a>
+				<button type="submit" class="bg-green-500 hover:bg-green-300 hover:cursor-pointer text-white p-2 rounded-md">Valider</a>
+			</div>
+			{{ form_end(form) }}
+		</div>
+	</div>
+
+{% endblock %}
