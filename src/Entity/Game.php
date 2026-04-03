@@ -2,17 +2,16 @@
 
 namespace App\Entity;
 
-use App\Repository\GameEntityRepository;
+use App\Repository\GameRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as assert;
 
-#[ORM\Entity(repositoryClass: GameEntityRepository::class)]
-class GameEntity
+#[ORM\Entity(repositoryClass: GameRepository::class)]
+class Game
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     #[ORM\Column]
     private ?int $id = null;
 
@@ -32,11 +31,10 @@ class GameEntity
     #[Assert\NotBlank(message: "Veuillez choisir au moins un genre.")]
     private array $genres = [];
 
-    #[ORM\Column]
+    #[ORM\Column(nullable: true)]
     private ?float $averageRating = null;
 
     #[ORM\Column]
-    #[Assert\NotBlank(message: "Veuillez importer une image de jaquette.")]
     private ?string $boxArt = null;
 
     public function getId(): ?int

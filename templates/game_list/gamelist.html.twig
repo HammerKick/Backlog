@@ -6,20 +6,22 @@
 {% endblock %}
 
 {% block body %}
-	<ul class="p-4">
+	<ul class="grid grid-cols-6 p-4 gap-2 w-full">
+		{{gamesList == null ? "Aucun jeu enregistré"}}
 		{% for game in gamesList %}
-			<li class="flex flex-col rounded-xl bg-gray-100 mb-4 p-4 shadow-lg w-sm gap-2">
+			<a class="flex flex-col rounded-xl bg-gray-100 hover:bg-gray-300 hover:cursor-pointer mb-4 p-4 shadow-lg gap-2" href={{ path("existing_game_page", {"id": game.id} ) }}>
 				<div class="flex flex-col">
-					<div class="text-2xl font-semibold">{{game.title|upper}}</div>
-					<div class="mt-1">{{utils.game_genre(game.genre)}}</div>
+					<div class="text-2xl font-semibold">{{game.name|upper}}</div>
+					<div class="mt-1">
+						{% for genre in game.genres %}
+							{{utils.game_genre(genre)}}
+						{% endfor %}
+					</div>
 				</div>
 				<div class="text-sm">Sorti le
-					{{game.release_date|date(("d/m/Y"))}}
-					-
-					{{game.price|price(0)}}
-					€
+					{{game.releaseDate|date(("d/m/Y"))}}
 				</div>
-			</li>
+			</a>
 		{% endfor %}
 	</ul>
 

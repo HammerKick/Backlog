@@ -2,22 +2,22 @@
 
 namespace App\Repository;
 
-use App\Entity\GameEntity;
+use App\Entity\Game;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<GameEntity>
+ * @extends ServiceEntityRepository<Game>
  */
-class GameEntityRepository extends ServiceEntityRepository
+class GameRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, GameEntity::class);
+        parent::__construct($registry, Game::class);
     }
 
     //    /**
-    //     * @return GameEntity[] Returns an array of GameEntity objects
+    //     * @return Game[] Returns an array of Game objects
     //     */
     //    public function findByExampleField($value): array
     //    {
@@ -31,7 +31,7 @@ class GameEntityRepository extends ServiceEntityRepository
     //        ;
     //    }
 
-    //    public function findOneBySomeField($value): ?GameEntity
+    //    public function findOneBySomeField($value): ?Game
     //    {
     //        return $this->createQueryBuilder('g')
     //            ->andWhere('g.exampleField = :val')
