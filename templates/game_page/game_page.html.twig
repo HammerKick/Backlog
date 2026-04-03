@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fiche du jeu
+	{{ game.name }}
+{% endblock %}
+
+{% block body %}
+	<div class="flex flex-col p-4 gap-2">
+		<h1 class="font-bold text-2xl">{{game.name}}</h1>
+		<img src={{game.boxArt}} class="w-sm"/>
+		<span>Sorti le
+			{{ game.releaseDate | date("m/d/Y") }}
+			-
+			{% for genre in game.genres %}
+				{{genre}}
+			{% endfor %}
+		</span>
+		<span>Moyenne des utilisateurs :
+			{{ game.averageRating == null ? "Aucune note" : game.averageRating }}
+			/ 5</span>
+	</span>
+	<button class="text-white bg-orange-500 hover:bg-orange-300 hover:cursor-pointer rounded-md p-4 w-1/4">Noter ce jeu</button>
+</div>{% endblock %}

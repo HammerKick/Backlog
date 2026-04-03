@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un jeu
+{% endblock %}
+
+{% block body %}
+	<div class="flex flex-col p-4">
+		<h1 class="font-bold text-xl">Ajouter un jeu</h1>
+		{{ form_start(form, {"attr": {"novalidate": "novalidate"}}) }}
+		<div class="flex flex-col mt-4 border rounded-lg shadow-lg bg-gray-50 p-4 w-1/2  gap-2">
+			{{ form_row(form.name) }}
+			{{ form_row(form.releaseDate) }}
+			{{ form_row(form.platforms) }}
+			{{ form_row(form.genres) }}
+			{{ form_row(form.boxArt) }}
+			<button type="submit" class=" rounded-sm w-1/4 bg-blue-400 hover:bg-blue-200 hover:cursor-pointer text-white">Créer</button>
+		</div>
+		{{ form_end(form) }}
+	</div>
+{% endblock %}
