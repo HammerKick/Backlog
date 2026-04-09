@@ -38,6 +38,11 @@ final class GamePageController extends AbstractController
         ManagerRegistry $doctrine,
         #[Autowire('%kernel.project_dir%/public/uploads/boxArts')] string $boxArtDirectory
     ): Response {
+
+        if (!$this->getUser()) {
+            return $this->redirectToRoute("app_home");
+        }
+
         $entityManager = $doctrine->getManager();
 
         $boxArt = $game->getBoxArt();

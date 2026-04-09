@@ -1,11 +1,45 @@
 {% macro game_genre(genre) %}
 	{% set colors = {
-        'Plateformes': 'rounded-sm text-white bg-red-500',
-        'RPG': 'rounded-sm text-white bg-purple-500',
-        'FPS': 'rounded-sm text-white bg-black',
-        'Aventure': 'rounded-sm text-white bg-green-500'
+        'Action':             'bg-orange-500 text-white',
+        'Combat':             'bg-red-700 text-white',
+        'Beat them up':       'bg-red-600 text-white',
+        'Hack and Slash':     'bg-rose-700 text-white',
+
+        'FPS':                'bg-zinc-900 text-white',
+        'TPS':                'bg-zinc-700 text-white',
+        'Run and Gun':        'bg-zinc-600 text-white',
+
+        'Aventure':           'bg-green-500 text-white',
+        'Action-Aventure':    'bg-green-600 text-white',
+        'Metroidvania':       'bg-teal-600 text-white',
+        'Survival':           'bg-lime-700 text-white',
+        'Horreur':            'bg-gray-900 text-red-500',
+        'Open World':         'bg-emerald-600 text-white',
+
+        'Plateformes':        'bg-red-500 text-white',
+        'Puzzle':             'bg-yellow-400 text-gray-900',
+        'Puzzle-Plateformes': 'bg-yellow-500 text-gray-900',
+
+        'RPG':                'bg-purple-500 text-white',
+        'JRPG':               'bg-purple-700 text-white',
+        'MMORPG':             'bg-violet-700 text-white',
+        'Stratégie':          'bg-blue-600 text-white',
+        'Tactical RPG':       'bg-indigo-600 text-white',
+        'Tower Defense':      'bg-indigo-400 text-white',
+
+        'Sport':              'bg-sky-500 text-white',
+        'Course':             'bg-sky-600 text-white',
+        'Football':           'bg-sky-700 text-white',
+
+        'Simulation':         'bg-cyan-600 text-white',
+        'Gestion':            'bg-cyan-700 text-white',
+        'Bac à sable':        'bg-amber-500 text-white',
+        'Visual Novel':       'bg-pink-400 text-white',
+
+        'Battle Royale':      'bg-red-800 text-white',
+        'Party Game':         'bg-fuchsia-500 text-white',
     } %}
-	<div class="{{ colors[genre] ?? 'bg-gray-400' }} px-2 py-1 text-xs font-bold w-fit">
+	<span class="{{ colors[genre] ?? 'bg-gray-400 text-white' }} rounded-sm px-2 py-1 text-xs font-bold w-fit inline-block">
 		{{ genre }}
-	</div>
+	</span>
 {% endmacro %}

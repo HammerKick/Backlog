@@ -23,6 +23,10 @@ final class GameController extends AbstractController
         #[Autowire('%kernel.project_dir%/public/uploads/boxArts')] string $boxArtDirectory
     ): Response {
 
+        if (!$this->getUser()) {
+            return $this->redirectToRoute("app_home");
+        }
+
         $newGame = new Game();
         $session = $request->getSession();
 
@@ -60,16 +64,46 @@ final class GameController extends AbstractController
         ]);
     }
     #[Route('/game/update/{id}', name: 'update_game')]
-    public function updateGame(Request $request, ManagerRegistry $doctrine, Game $game): Response
-    {
+    public function updateGame(
+        Request $request,
+        ManagerRegistry $doctrine,
+        Game $game,
+        SluggerInterface $slugger,
+        #[Autowire('%kernel.project_dir%/public/uploads/boxArts')] string $boxArtDirectory
+    ): Response {
+
+        if (!$this->getUser()) {
+            return $this->redirectToRoute("app_home");
+        }
 
         $session = $request->getSession();
-
         $form = $this->createForm(GameType::class, $game);
-
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $boxArt = $form->get('boxArt')->getData();
+
+            if ($boxArt) {
+                // Supprimer l'ancienne image si elle existe
+                $oldBoxArt = $game->getBoxArt();
+                if ($oldBoxArt) {
+                    $oldFilePath = $boxArtDirectory . '/' . $oldBoxArt;
+                    if (file_exists($oldFilePath)) {
+                        unlink($oldFilePath);
+                    }
+                }
+
+                $boxArtFileName = pathinfo($boxArt->getClientOriginalName(), PATHINFO_FILENAME);
+                $safeFileName = $slugger->slug($boxArtFileName);
+                $newFilename = $safeFileName . '-' . uniqid() . '.' . $boxArt->guessExtension();
+
+                try {
+                    $boxArt->move($boxArtDirectory, $newFilename);
+                } catch (FileException $e) {
+                }
+
+                $game->setBoxArt($newFilename);
+            }
 
             $entityManager = $doctrine->getManager();
             $entityManager->persist($game);

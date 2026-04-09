@@ -18,6 +18,10 @@ final class ReviewController extends AbstractController
     #[Route('/game/review/{id}', name: 'game_review')]
     public function reviewGame(Request $request, ManagerRegistry $doctrine, Game $game, ReviewRepository $reviewRepository): Response
     {
+
+        if (!$this->getUser()) {
+            return $this->redirectToRoute("app_home");
+        }
         $newReview = new Review();
         $form = $this->createForm(ReviewType::class, $newReview, [
             'platforms' => $game->getPlatforms(), // ✅ plateformes dynamiques

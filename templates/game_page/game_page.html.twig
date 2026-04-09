@@ -7,6 +7,9 @@
 {% endblock %}
 
 {% block body %}
+	<div class="flex items-center justify-center mt-4 md:-mb-6">
+		<a href="{{ path('app_game_list') }}" class="text-gray-500 hover:underline">Retour à la liste des jeux</a>
+	</div>
 	<div class="flex md:p-4 items-center justify-center">
 		<div class="flex flex-col mt-4 border rounded-lg shadow-lg bg-gray-50 p-4 md:w-1/2 gap-2 mt-4">
 			<div class="flex flex-col items-center justify-center">
@@ -15,6 +18,10 @@
 			</div>
 			<span>Sorti le
 				{{ game.releaseDate | date("d/m/Y") }}
+				sur
+				{% for platform in game.platforms %}
+					{{ platform }}{{ platform != game.platforms|last ? ',' : '' }}
+				{% endfor %}
 				<span class="flex flex-row gap-2">
 					{% for genre in game.genres %}
 						{{utils.game_genre(genre)}}
