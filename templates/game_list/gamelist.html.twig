@@ -1,25 +1,28 @@
 {% extends 'base.html.twig' %}
-
 {% import '/macros/game_genre.html.twig' as utils %}
 
 {% block title %}Liste des jeux
 {% endblock %}
 
 {% block body %}
-	<ul class="grid grid-cols-12 p-4 gap-2 w-full">
-		{{gamesList == null ? "Aucun jeu enregistré"}}
+	<ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 p-4 gap-4 w-full">
+		{{ gamesList == null ? "Aucun jeu enregistré" }}
 		{% for game in gamesList %}
-			<a class="flex flex-col col-span-3 border border-black rounded-xl bg-gray-100 hover:bg-gray-300 hover:cursor-pointer mb-4 p-4 shadow-lg gap-2" href={{ path("existing_game_page", {"id": game.id} ) }}>
-				<div class="flex flex-col">
-					<div class="text-2xl font-semibold">{{game.name|upper}}</div>
-					<div class="flex flex-row gap-1 mt-1">
+			<a class="flex flex-col border border-black rounded-xl bg-gray-100 hover:bg-gray-300 hover:cursor-pointer mb-4 p-4 shadow-lg gap-2" href={{ path("existing_game_page", {"id": game.id} ) }}>
+				<div class="flex flex-col items-center justify-center">
+					<div class="flex items-center justify-center mb-3">
+						<img src="/uploads/boxArts/{{ game.boxArt }}" class="w-48 mt-4"/>
+					</div>
+					<div class="text-2xl font-semibold text-center">{{ game.name|upper }}</div>
+					<div class="flex flex-row gap-1 mt-1 flex-wrap justify-center">
 						{% for genre in game.genres %}
-							{{utils.game_genre(genre)}}
+							{{ utils.game_genre(genre) }}
 						{% endfor %}
 					</div>
 				</div>
-				<div class="text-sm">Sorti le
-					{{game.releaseDate|date(("d/m/Y"))}}
+				<div class="text-sm text-center text-gray-500">
+					Sorti le
+					{{ game.releaseDate|date("d/m/Y") }}
 				</div>
 			</a>
 		{% endfor %}
@@ -27,7 +30,9 @@
 
 	{% if is_granted('IS_AUTHENTICATED_FULLY') %}
 		<div class="flex flex-row px-5">
-			<a href={{path("app_add_game")}} class="p-4 bg-green-400 hover:bg-green-200 text-white font-bold rounded-md">Ajouter un jeu</a>
+			<a href={{ path("app_add_game") }} class="p-4 bg-green-400 hover:bg-green-200 text-white font-bold rounded-md">
+				Ajouter un jeu
+			</a>
 		</div>
 	{% endif %}
 {% endblock %}

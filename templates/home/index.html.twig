@@ -5,14 +5,22 @@
 
 {% block body %}
 
-	<div class="flex flex-col p-4">
-		<h1 class="text-4xl font-bold">Hello !</h1>
-		{% if is_connected %}
-			<h2>Bienvenue !</h2>
-		{% else %}
-			<h2>Vous n'êtes pas connecté.</h2>
-			<a href="{{ path('login') }}" class="text-blue-400 hover:text-blue-200 underline">Connexion</a>
-		{% endif %}
+	<div class="flex flex-col justify-center items-center p-4">
 
+		{% if is_connected %}
+			<h1 class="text-4xl font-bold">Bienvenue
+				{{ app.user.nickname }}
+				!</h1>
+			<div class="flex flex-row gap-4 mt-4">
+				<a href="{{ path('app_game_list') }}" class="bg-green-400 hover:bg-green-200 text-white font-bold py-2 px-4 rounded-md">Voir la liste des jeux</a>
+			</div>
+		{% else %}
+			<h1 class="text-4xl font-bold">Bienvenue sur Backlog!</h1>
+			<h2>Partagez vos avis sur vos jeux vidéo préférés en quelques clics seulement.</h2>
+			<div class="flex flex-row gap-4 mt-4">
+				<a href="{{ path('login') }}" class="bg-green-400 hover:bg-green-200 text-white font-bold py-2 px-4 rounded-md">Connexion</a>
+				<a href="{{ path('register') }}" class="bg-blue-400 hover:bg-blue-200 text-white font-bold py-2 px-4 rounded-md">Inscription</a>
+			</div>
+		{% endif %}
 	</div>
 {% endblock %}

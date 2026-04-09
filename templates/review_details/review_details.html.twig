@@ -1,7 +1,8 @@
 {% extends 'base.html.twig' %}
 {% block title %}
 	{{ game.name }}
-	- Avis de Antoine
+	- Avis de
+	{{ review.user.nickname }}
 {% endblock %}
 {% block body %}
 	<div class="container mx-auto p-4 mt-4 flex flex-col items-center gap-4">
@@ -11,13 +12,29 @@
 			</div>
 			<div class="flex flex-col justify-start">
 				<h1 class="text-2xl font-bold mb-2">{{ game.name }}</h1>
-				<p class="text-lg text-gray-500 mb-4">Review par Antoine —
+				<p class="text-lg text-gray-500 mb-4">Review par
+					{{review.user.nickname}}
+					—
 					{{ review.rating }}/5</p>
 				<p class="text-gray-700 leading-relaxed">{{ review.review }}</p>
 			</div>
 		</div>
-		<a href="{{ path('existing_game_page', {'id': game.id}) }}" class="text-sm text-gray-500 hover:text-blue-500 hover:underline transition-colors">
-			← Retour à la page du jeu
-		</a>
+		<div class="flex flex-row justify-between w-full max-w-3xl">
+			<a href="{{ path('existing_game_page', {'id': game.id}) }}" class="text-sm text-gray-500 hover:text-blue-500 hover:underline transition-colors">
+				← Retour à la page du jeu
+			</a>
+			{% if app.user and app.user.id == review.user.id %}
+				<div class="flex flex-col text-right">
+					<a class="text-sm text-gray-500 hover:underline transition-colors" href="{{ path('review_edit', {'id': review.id}) }}">
+						Modifier l'avis
+					</a>
+
+					<a href="{{ path('review_delete', {'id': review.id}) }}" class="text-sm text-gray-500 hover:text-red-500 hover:underline transition-colors">
+						Supprimer l'avis
+					</a>
+
+				</div>
+			{% endif %}
+		</div>
 	</div>
 {% endblock %}

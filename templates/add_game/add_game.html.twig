@@ -1,20 +1,19 @@
 {% extends 'base.html.twig' %}
-
-{% block title %}Ajouter un jeu
+{% block title %}Ajouter ou modifier un jeu
 {% endblock %}
-
 {% block body %}
-	<div class="flex flex-col p-4">
-		<h1 class="font-bold text-xl">Ajouter un jeu</h1>
-		{{ form_start(form, {"attr": {"novalidate": "novalidate", "enctype": "multipart/form-data"}}) }}
-		<div class="flex flex-col mt-4 border rounded-lg shadow-lg bg-gray-50 p-4 w-1/2 gap-2">
-			{{ form_row(form.name) }}
-			{{ form_row(form.releaseDate) }}
-			{{ form_row(form.platforms) }}
-			{{ form_row(form.genres) }}
-			{{ form_row(form.boxArt) }}
-			<button type="submit" class=" rounded-sm w-1/4 bg-blue-400 hover:bg-blue-200 hover:cursor-pointer text-white">Créer</button>
-		</div>
+	<div class="flex flex-col items-center justify-center p-4">
+		<h1 class="font-bold text-xl">Ajouter ou modifier un jeu</h1>
+
+		{{ form_start(form, {"attr": {"novalidate": "novalidate", "enctype": "multipart/form-data", "class": "flex flex-col mt-4 border rounded-lg shadow-lg bg-gray-50 p-4 gap-2 md:w-1/2"}}) }}
+
+		{{ form_row(form.name, {"attr": {"class": "border rounded-lg shadow-sm p-2 w-full mt-2"}}) }}
+		{{ form_row(form.releaseDate, {"attr": {"class": "border rounded-lg shadow-sm p-2 w-full mt-2"}}) }}
+		{{ form_row(form.platforms, {"attr": {"class": "p-2"}}) }}
+		{{ form_row(form.genres, {"attr": {"class": "p-2"}}) }}
+		{{ form_row(form.boxArt, {"attr": {"class": "border rounded-lg shadow-sm p-2 w-full mt-2"}}) }}
+		<button type="submit" class="bg-green-500 hover:bg-green-300 hover:cursor-pointer text-white p-4 rounded-md w-1/4">Créer</button>
+
 		{{ form_end(form) }}
 	</div>
 {% endblock %}

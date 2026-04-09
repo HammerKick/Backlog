@@ -10,12 +10,12 @@
 		<h1 class="text-4xl font-bold">Que pensez-vous de
 			{{game.name}}
 			?</h1>
-		<div class="flex flex-col mt-4 border rounded-lg shadow-lg bg-gray-50 p-4 w-1/2 gap-2 mt-4">
+		<div class="flex flex-col mt-4 border rounded-lg shadow-lg bg-gray-50 p-4 md:w-1/2 gap-2 mt-4">
 			{{ form_start(form, {"attr": {"novalidate": "novalidate", "enctype": "multipart/form-data"}}) }}
-			{{ form_row(form.title) }}
-			{{ form_row(form.rating) }}
-			{{ form_row(form.platform) }}
-			{{ form_row(form.review) }}
+			{{ form_row(form.title,  {"attr": {"class": "p-2 border rounded-md w-full mt-2"}}) }}
+			{{ form_row(form.rating,  {"attr": {"class": "p-2 border rounded-md w-full mt-2"}}) }}
+			{{ form_row(form.platform,  {"attr": {"class": "p-2 border rounded-md w-full mt-2"}}) }}
+			{{ form_row(form.review,  {"attr": {"class": "p-2 border rounded-md w-full mt-2"}}) }}
 			<div class="flex justify-between">
 				<a class="bg-gray-500 hover:bg-gray-300 hover:cursor-pointer text-white p-2 rounded-md" href={{path("existing_game_page", {"id": game.id} )}}>Retour sur la page du jeu</a>
 				<button type="submit" class="bg-green-500 hover:bg-green-300 hover:cursor-pointer text-white p-2 rounded-md">Valider</a>
