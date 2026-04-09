@@ -42,7 +42,6 @@ final class GameController extends AbstractController
                 try {
                     $boxArt->move($boxArtDirectory, $newFilename);
                 } catch (FileException $e) {
-                    // ... handle exception if something happens during file upload
                 }
 
                 $newGame->setBoxArt($newFilename);

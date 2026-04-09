@@ -25,7 +25,9 @@
 		{% endfor %}
 	</ul>
 
-	<div class="flex flex-row px-5">
-		<a href={{path("app_add_game")}} class="p-4 bg-green-400 hover:bg-green-200 text-white font-bold rounded-md">Ajouter un jeu</a>
-	</div>
+	{% if is_granted('IS_AUTHENTICATED_FULLY') %}
+		<div class="flex flex-row px-5">
+			<a href={{path("app_add_game")}} class="p-4 bg-green-400 hover:bg-green-200 text-white font-bold rounded-md">Ajouter un jeu</a>
+		</div>
+	{% endif %}
 {% endblock %}

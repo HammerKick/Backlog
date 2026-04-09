@@ -25,17 +25,19 @@
 				{{ game.averageRating == null ? "Aucune note" : game.averageRating | number_format(1) }}
 				/ 5</span>
 		</span>
-		<div class="grid grid-cols-4 gap-2 text-center">
-			<a class="text-white col-span-4 text-lg font-bold bg-orange-500 hover:bg-orange-300 hover:cursor-pointer rounded-md p-4" href="{{ path('game_review', {'id': game.id}) }}">
-				Noter ce jeu
-			</a>
-			<a class="text-white col-span-2 bg-blue-500 hover:bg-blue-300 hover:cursor-pointer rounded-md p-2" href="{{ path('update_game', {'id': game.id}) }}">
-				Modifier ce jeu
-			</a>
-			<a class="text-white col-span-2 bg-red-500 hover:bg-red-300 hover:cursor-pointer rounded-md p-2" href="{{ path('delete_game', {'id': game.id}) }}">
-				Supprimer le jeu
-			</a>
-		</div>
+		{% if is_granted('IS_AUTHENTICATED_FULLY') %}
+			<div class="grid grid-cols-4 gap-2 text-center">
+				<a class="text-white col-span-4 text-lg font-bold bg-orange-500 hover:bg-orange-300 hover:cursor-pointer rounded-md p-4" href="{{ path('game_review', {'id': game.id}) }}">
+					Noter ce jeu
+				</a>
+				<a class="text-white col-span-2 bg-blue-500 hover:bg-blue-300 hover:cursor-pointer rounded-md p-2" href="{{ path('update_game', {'id': game.id}) }}">
+					Modifier ce jeu
+				</a>
+				<a class="text-white col-span-2 bg-red-500 hover:bg-red-300 hover:cursor-pointer rounded-md p-2" href="{{ path('delete_game', {'id': game.id}) }}">
+					Supprimer le jeu
+				</a>
+			</div>
+		{% endif %}
 	</div>
 </div>
 <div class="">
@@ -47,7 +49,7 @@
 				<div>
 					<span class="font-bold">{{review.title}}</span>
 					par Antoine
-																																																																																																																																																																								-
+																																																																																																																																																																													-
 					{{review.rating}}
 					/ 5
 				</div>
